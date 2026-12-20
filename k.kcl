@@ -1,6 +1,6 @@
 package {
     name = "text_escape"
-    version = "0.2.0"
+    version = "0.2.1"
     license = "MIT"
     edition = "2026"
     description = "K0029 K 转义与还原 (基础库 / 文本处理)"
