@@ -21,7 +21,7 @@ JSON 字符串内容双向转义，调用者传入不含外围引号的内容。
 Install via the K package manager (`k >= 0.8.5`) with SemVer range resolution:
 
 ```sh
-k add kense-labs/k-text-escape --version "^0.2.2"
+k add kense-labs/k-text-escape --version "^0.3.0"
 k lock
 k audit
 ```

@@ -13,5 +13,10 @@ fn main() {
     for i in 32 { var c: u8[1] = [i as u8]; var x = str(""); var y = str(""); assert(text_escape::escape_text(c[..], false, x, n) == -1 && text_escape::escape_text(x, true, y, n) == -1 && y[..] == c[..]); }
     var e4 = str(""); var m4: i64[>..] = []; assert(text_escape::escape_text("😀", false, e4, m4) == -1 && e4[..] == "😀");
     var es = str(""); var ms: i64[>..] = []; assert(text_escape::escape_text("plain ascii text without escapes 0123456789", false, es, ms) == -1 && es[..] == "plain ascii text without escapes 0123456789" && ms.len == 43);
+
+    assert(!text_escape::needs_escape("hello world") && text_escape::needs_escape("a\"b") && text_escape::needs_escape("a\nb"));
+    var ej = str(""); assert(text_escape::escape_json("a\n\"b", ej) == -1 && ej[..] == "a\\n\\\"b");
+    var uj = str(""); assert(text_escape::unescape_json(ej, uj) == -1 && uj[..] == "a\n\"b");
+    var qj = str(""); assert(text_escape::quote_json("a\"b", qj) == -1 && qj[..] == "\"a\\\"b\"");
     print("E2E OK");
 }

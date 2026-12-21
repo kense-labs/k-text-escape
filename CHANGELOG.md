@@ -2,6 +2,12 @@
 
 All notable changes to `k-text-escape` follow [SemVer 2.0.0](https://semver.org/) and the K ecosystem versioning policy.
 
+## [0.3.0] - 2026-12-21
+
+### Added
+- Added `escape_json`, `unescape_json`, `quote_json`, and `needs_escape` to the public API.
+- Optimized `escape_text` to write directly into output buffers and roll back on error without temporary allocations.
+
 ## [0.2.2] - 2026-12-21
 
 ### Performance & Verification

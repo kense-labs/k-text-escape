@@ -3,8 +3,12 @@
 建议导入名为 `text_escape`。以下为讨论用伪签名，未承诺 K ABI。
 
 ```text
-escape_text(input, options) -> Result
-escape_diagnostic(error) -> Diagnostic
+escape_text(src, decode, out, origins) -> i64
+escape_json(src, out) -> i64
+unescape_json(src, out) -> i64
+quote_json(src, out) -> i64
+needs_escape(src) -> bool
+escape_diagnostic(rc) -> const u8[:]
 ```
 
 | 契约 | 含义 |

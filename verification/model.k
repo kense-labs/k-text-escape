@@ -14,4 +14,7 @@ fn main() {
             for j in map.len { let origin = if j < p { j } else { if j < p + values[a].len { p } else { second } }; if map[j] != origin { ok = false; } } }
         law(k, want, rc == -1, ok); k += 1;
     } } }
+    var qj = str("");
+    let qrc = text_escape::quote_json("a\"b", qj);
+    law(k, true, qrc == -1, qj[..] == "\"a\\\"b\"" && text_escape::needs_escape("a\"b") && !text_escape::needs_escape("abc"));
 }
