@@ -12,5 +12,6 @@ fn main() {
     var replay = str(""); assert(text_escape::escape_text(src, false, replay, n) == -1 && replay[..] == a[..]);
     for i in 32 { var c: u8[1] = [i as u8]; var x = str(""); var y = str(""); assert(text_escape::escape_text(c[..], false, x, n) == -1 && text_escape::escape_text(x, true, y, n) == -1 && y[..] == c[..]); }
     var e4 = str(""); var m4: i64[>..] = []; assert(text_escape::escape_text("😀", false, e4, m4) == -1 && e4[..] == "😀");
+    var es = str(""); var ms: i64[>..] = []; assert(text_escape::escape_text("plain ascii text without escapes 0123456789", false, es, ms) == -1 && es[..] == "plain ascii text without escapes 0123456789" && ms.len == 43);
     print("E2E OK");
 }
