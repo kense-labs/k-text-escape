@@ -1,19 +1,19 @@
 # 有限域契约验证
 
-- 实现提交 `cc4a709680fcc99a51931f60522e8322169c0cad`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `8212baf84d4ab0a04660c69dc84f509550e77880`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为JSON 字符串内容双向转义，调用者传入不含外围引号的内容。每个输出字节标记原文字节来源，转义序列映射到反斜杠。失败返回第一个错误起点且不追加。未检查完整 JSON 文档。
-- [独立判据及枚举](model.k) 生成 252 个观察值，期望为真的有 108 个，为假的有 144 个。
+- [独立判据及枚举](model.k) 生成 253 个观察值，期望为真的有 109 个，为假的有 144 个。
 - 输入边界为6 个正确片段、14 种后续片段与 3 个前缀长度，核对还原值、逐字节位置、代理对边界、非法输入和状态保留。端到端增加全部 C0 控制字符往返、空串、组合音标和截断。
-- 契约文件 SHA-256 为 `3c1016ce924eb221ad9ca6328ac175e2febc0e2cac2e9e864ecec7faad360b92`。
+- 契约文件 SHA-256 为 `de539a3ef30da886e0225792b08387abdc3a7e1fb6df6dba29cb8a776b60ce36`。
 
 ## 结果
 
 ```text
-states: 503 generated, 252 distinct, 0 left on queue, depth 2
-actions (times enabled): Done=251 Evaluate=251
-VERDICT: PASS
 states: 505 generated, 253 distinct, 0 left on queue, depth 2
 actions (times enabled): Done=252 Evaluate=252
+VERDICT: PASS
+states: 507 generated, 254 distinct, 0 left on queue, depth 2
+actions (times enabled): Done=253 Evaluate=253
 VERDICT: PASS
 ```
 
